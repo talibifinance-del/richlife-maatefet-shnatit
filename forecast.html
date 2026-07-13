@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>תזרים הכנסות עתידי · RichLife</title>
+<meta name="description" content="כלי לחיזוי תזרים ההכנסות העתידי מלקוחות שמשלמות בתשלומים — לראות חודשים קדימה מתי ההכנסה יורדת">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1e2b25;
+    --ink-soft:#51625a;
+    --paper:#e9f1f2;
+    --paper-2:#ffffff;
+    --pine:#5f7d6a;
+    --pine-deep:#3e5448;
+    --gold-soft:#bcd3bf;
+    --line:#d3e0df;
+    --shadow:rgba(62,84,72,.16);
+    --sage-tint:#eef4ef;
+    --warn:#b06a4a;
+    --warn-soft:#f0dcc9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Heebo',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+    font-weight:300;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  h1,h2,h3,h4{font-family:'Heebo',sans-serif;line-height:1.25;font-weight:800;letter-spacing:-0.01em}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:
+      radial-gradient(120% 90% at 85% -10%, rgba(155,184,158,.30), transparent 55%),
+      linear-gradient(160deg,var(--pine-deep),var(--pine) 70%);
+    color:#eef3ef;padding:52px 0 60px;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;inset:auto 0 -1px 0;height:44px;
+    background:var(--paper);clip-path:polygon(0 100%,100% 100%,100% 0,0 60%);
+  }
+  .hero .wrap{position:relative;z-index:2;max-width:860px}
+  .eyebrow{
+    display:inline-block;font-weight:700;letter-spacing:.14em;font-size:.72rem;
+    color:var(--gold-soft);text-transform:uppercase;margin-bottom:16px;
+    border:1px solid rgba(188,211,191,.45);border-radius:100px;padding:6px 15px;
+  }
+  .hero h1{font-size:clamp(1.7rem,4.4vw,2.7rem);font-weight:900;color:#fff;margin-bottom:14px}
+  .hero p{font-size:1.04rem;color:#d4e2d7;font-weight:300;max-width:680px}
+  .hero p strong{font-weight:600;color:#fff}
+
+  section{padding:34px 0}
+  .card{background:var(--paper-2);border:1px solid var(--line);border-radius:18px;padding:24px 24px;box-shadow:0 14px 34px -26px var(--shadow)}
+  .card + .card{margin-top:22px}
+  .card-head{display:flex;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+  .card-head h2{font-size:1.28rem;font-weight:900}
+  .card-head .ico{font-size:1.35rem}
+  .hint{color:var(--ink-soft);font-size:.9rem;font-weight:400}
+
+  /* ---------- STAT TILES ---------- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+  .stat{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:18px 18px}
+  .stat .lbl{font-size:.82rem;color:var(--ink-soft);font-weight:500;margin-bottom:6px;display:block}
+  .stat .val{font-size:1.7rem;font-weight:900;color:var(--pine-deep);line-height:1.1}
+  .stat .sub{font-size:.78rem;color:var(--ink-soft);margin-top:4px}
+  .stat.accent{background:var(--sage-tint);border-color:var(--gold-soft)}
+  .stat.warn{background:var(--warn-soft);border-color:#e3c3a9}
+  .stat.warn .val{color:#8f4f31}
+
+  /* ---------- FORM ---------- */
+  form.addf{display:grid;grid-template-columns:1.6fr 1fr .8fr .8fr auto;gap:12px;align-items:end}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field label{font-size:.82rem;font-weight:600;color:var(--ink-soft)}
+  .field input{
+    font-family:'Heebo',sans-serif;font-size:1rem;font-weight:400;
+    padding:11px 12px;border:1px solid var(--line);border-radius:11px;
+    background:#fff;color:var(--ink);width:100%;
+  }
+  .field input:focus{outline:none;border-color:var(--pine);box-shadow:0 0 0 3px rgba(95,125,106,.15)}
+  .chk{display:flex;align-items:center;gap:8px;font-size:.9rem;color:var(--ink-soft);margin-top:12px;font-weight:500;cursor:pointer}
+  .chk input{width:18px;height:18px;accent-color:var(--pine)}
+  .btn{
+    font-family:'Heebo',sans-serif;font-weight:700;font-size:.98rem;cursor:pointer;
+    background:var(--pine);color:#fff;border:none;border-radius:11px;padding:12px 22px;
+    transition:background .2s ease;white-space:nowrap;
+  }
+  .btn:hover{background:var(--pine-deep)}
+  .btn.ghost{background:transparent;color:var(--pine);border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--sage-tint);border-color:var(--pine)}
+  .btn.sm{padding:8px 14px;font-size:.86rem}
+  .form-note{font-size:.82rem;color:var(--ink-soft);margin-top:12px;line-height:1.5}
+  .form-note strong{color:var(--pine-deep);font-weight:700}
+
+  /* ---------- CHART ---------- */
+  .chart-toolbar{display:flex;gap:8px;align-items:center;margin-inline-start:auto;flex-wrap:wrap}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:100px;overflow:hidden;background:#fff}
+  .seg button{font-family:'Heebo',sans-serif;border:none;background:transparent;color:var(--ink-soft);font-weight:600;font-size:.85rem;padding:7px 14px;cursor:pointer}
+  .seg button.on{background:var(--pine);color:#fff}
+  .chart-scroll{overflow-x:auto;padding-bottom:6px}
+  .chart{
+    position:relative;height:300px;min-width:100%;
+    padding:14px 6px 0 6px;
+  }
+  .grid-lines{position:absolute;inset:14px 6px 34px 6px;pointer-events:none;z-index:0}
+  .grid-lines .gl{position:absolute;left:0;right:0;border-top:1px dashed var(--line)}
+  .grid-lines .gl span{position:absolute;right:0;top:-9px;font-size:.72rem;color:var(--ink-soft);background:var(--paper-2);padding:0 5px}
+  .bars{position:absolute;inset:14px 6px 0 6px;display:flex;align-items:flex-end;gap:5px;z-index:1}
+  .col{flex:1 1 0;min-width:26px;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;cursor:default}
+  .col .barwrap{width:100%;display:flex;align-items:flex-end;justify-content:center;flex:1;min-height:0}
+  .bar{
+    width:70%;max-width:34px;min-height:2px;
+    background:var(--pine);border-radius:4px 4px 0 0;
+    transition:background .15s ease, transform .15s ease;position:relative;
+  }
+  .col:hover .bar{background:var(--pine-deep)}
+  .col.now .bar{background:linear-gradient(180deg,var(--pine),var(--pine-deep))}
+  .col.now .barwrap::after{content:"החודש";position:absolute;top:-2px;font-size:.62rem;color:var(--pine-deep);font-weight:700}
+  .drop-flag{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:.7rem;color:#8f4f31;font-weight:800;white-space:nowrap}
+  .xlab{font-size:.72rem;color:var(--ink-soft);margin-top:7px;height:28px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;line-height:1.2;font-weight:500}
+  .xlab .yr{font-size:.62rem;color:var(--pine);font-weight:700}
+  .col.now .xlab{color:var(--pine-deep);font-weight:800}
+
+  /* tooltip */
+  .tip{
+    position:fixed;z-index:50;pointer-events:none;opacity:0;transition:opacity .12s ease;
+    background:var(--pine-deep);color:#eef3ef;border-radius:12px;padding:10px 13px;
+    font-size:.86rem;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);min-width:150px;
+  }
+  .tip .t-m{font-weight:800;color:#fff;margin-bottom:5px;font-size:.92rem}
+  .tip .t-v{font-weight:900;color:var(--gold-soft);font-size:1.05rem}
+  .tip .t-c{color:#cfe0d3;font-size:.78rem;margin-top:4px}
+  .tip .t-d{color:var(--warn-soft);font-size:.76rem;margin-top:5px;border-top:1px solid rgba(188,211,191,.25);padding-top:5px}
+
+  /* ---------- INSIGHTS ---------- */
+  .insights{list-style:none;display:grid;gap:9px}
+  .insights li{
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:12px 14px;font-size:.94rem;color:var(--ink);display:flex;gap:10px;align-items:flex-start;
+  }
+  .insights li .em{font-size:1.05rem;flex:none;margin-top:1px}
+  .insights li strong{color:var(--pine-deep);font-weight:800}
+  .insights li .amt{color:#8f4f31;font-weight:800}
+
+  /* ---------- TABLE ---------- */
+  .tbl-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;min-width:560px}
+  thead th{text-align:right;font-size:.78rem;color:var(--ink-soft);font-weight:700;padding:8px 10px;border-bottom:2px solid var(--line);white-space:nowrap}
+  tbody td{padding:11px 10px;border-bottom:1px dashed var(--line);color:var(--ink);vertical-align:middle}
+  tbody tr:hover{background:var(--sage-tint)}
+  td .pill{display:inline-block;font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:100px;background:rgba(95,125,106,.12);color:var(--pine-deep)}
+  td .pill.ongoing{background:rgba(188,211,191,.4)}
+  td.money{font-weight:700;color:var(--pine-deep);white-space:nowrap}
+  .row-actions{display:flex;gap:6px;justify-content:flex-end}
+  .iconbtn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:6px 9px;cursor:pointer;font-size:.85rem;color:var(--ink-soft)}
+  .iconbtn:hover{border-color:var(--pine);color:var(--pine)}
+  .iconbtn.del:hover{border-color:var(--warn);color:var(--warn)}
+
+  .empty{text-align:center;padding:36px 20px;color:var(--ink-soft)}
+  .empty .big{font-size:2.4rem;margin-bottom:10px}
+  .empty p{margin-bottom:16px}
+
+  .foot-note{font-size:.82rem;color:var(--ink-soft);margin-top:10px;line-height:1.5}
+  footer{padding:30px 0 50px;text-align:center;color:var(--ink-soft);font-size:.84rem}
+  footer a{color:var(--pine);text-decoration:none;font-weight:600}
+
+  @media(max-width:820px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    form.addf{grid-template-columns:1fr 1fr}
+    form.addf .btn{grid-column:1 / -1}
+    .chart{min-width:640px}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">כלי פנימי · RichLife</span>
+    <h1>תזרים ההכנסות שלי — חודשים קדימה 📈</h1>
+    <p>מכניסים כל לקוחה עם התשלום החודשי, <strong>איזה תשלום נגבה החודש ומתוך כמה</strong> — והכלי מצייר לך את ההכנסה החזויה חודש‑חודש קדימה, ומראה בדיוק מתי כל לקוחה מסיימת ואיפה התזרים יורד.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- STAT TILES -->
+  <section style="padding-top:26px">
+    <div class="stats" id="stats"></div>
+  </section>
+
+  <!-- ADD CLIENT -->
+  <section style="padding-top:0">
+    <div class="card">
+      <div class="card-head">
+        <span class="ico">➕</span>
+        <h2>הוספת לקוחה</h2>
+        <span class="hint">כמה משלמות בחודש, ואיפה הן בתוך התשלומים</span>
+      </div>
+      <form class="addf" id="addForm" autocomplete="off">
+        <div class="field">
+          <label for="f-name">שם הלקוחה</label>
+          <input id="f-name" type="text" placeholder="לדוגמה: מיכל כהן" required>
+        </div>
+        <div class="field">
+          <label for="f-amount">סכום חודשי (₪)</label>
+          <input id="f-amount" type="number" min="0" step="1" placeholder="500" required inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="f-current">תשלום נוכחי</label>
+          <input id="f-current" type="number" min="1" step="1" placeholder="1" inputmode="numeric">
+        </div>
+        <div class="field">
+          <label for="f-total">מתוך כמה</label>
+          <input id="f-total" type="number" min="1" step="1" placeholder="6" inputmode="numeric">
+        </div>
+        <button class="btn" type="submit" id="submitBtn">הוספה</button>
+      </form>
+      <label class="chk"><input type="checkbox" id="f-ongoing"> תשלום מתמשך / מנוי — ממשיכה לשלם כל חודש ללא סיום קבוע</label>
+      <p class="form-note">
+        <strong>"תשלום נוכחי"</strong> = התשלום שנגבה החודש. למשל "תשלום 1 מתוך 6" אומר שהחודש נגבה הראשון ונשארו עוד 5 חודשים.
+        הנתונים נשמרים אצלך בדפדפן בלבד — פרטי, ולא נשלחים לשום מקום.
+      </p>
+    </div>
+  </section>
+
+  <!-- CHART -->
+  <section style="padding-top:0">
+    <div class="card">
+      <div class="card-head">
+        <span class="ico">📊</span>
+        <h2>הכנסה חזויה לחודש</h2>
+        <div class="chart-toolbar">
+          <div class="seg" id="horizon">
+            <button data-h="12" class="on">12 ח'</button>
+            <button data-h="18">18 ח'</button>
+            <button data-h="24">24 ח'</button>
+          </div>
+        </div>
+      </div>
+      <div class="chart-scroll">
+        <div class="chart" id="chart"></div>
+      </div>
+      <p class="foot-note" id="chartNote"></p>
+    </div>
+  </section>
+
+  <!-- INSIGHTS -->
+  <section style="padding-top:0" id="insightsSection">
+    <div class="card">
+      <div class="card-head">
+        <span class="ico">🔔</span>
+        <h2>מתי התזרים יורד</h2>
+        <span class="hint">כל ירידה = לקוחה שסיימה לשלם</span>
+      </div>
+      <ul class="insights" id="insights"></ul>
+    </div>
+  </section>
+
+  <!-- CLIENT TABLE -->
+  <section style="padding-top:0">
+    <div class="card">
+      <div class="card-head">
+        <span class="ico">👩‍💼</span>
+        <h2>הלקוחות שלי</h2>
+        <div class="chart-toolbar">
+          <button class="btn ghost sm" id="exampleBtn">טעינת דוגמה</button>
+          <button class="btn ghost sm" id="clearBtn">ניקוי הכל</button>
+        </div>
+      </div>
+      <div id="tableArea"></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="tip" id="tip"></div>
+
+<footer>
+  <div class="wrap">
+    RichLife · תזרים הכנסות עתידי — כלי עבודה פנימי ·
+    <a href="index.html">חזרה לעמוד המעטפת</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var STORAGE_KEY = 'richlife_income_clients_v1';
+  var horizon = 12;
+
+  var monthsHe = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+  var monthsShort = ['ינו','פבר','מרץ','אפר','מאי','יונ','יול','אוג','ספט','אוק','נוב','דצמ'];
+
+  var nf = new Intl.NumberFormat('he-IL', {maximumFractionDigits:0});
+  function shekel(n){ return '₪' + nf.format(Math.round(n)); }
+
+  // ---------- state ----------
+  var clients = load();
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return [];
+      var arr = JSON.parse(raw);
+      return Array.isArray(arr) ? arr : [];
+    }catch(e){ return []; }
+  }
+  function save(){
+    try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(clients)); }catch(e){}
+  }
+  function uid(){ return 'c' + Math.random().toString(36).slice(2,9) + (clients.length); }
+
+  // ---------- time helpers ----------
+  function baseDate(){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1); }
+  // label for month offset k from current month
+  function monthMeta(k){
+    var b = baseDate();
+    var d = new Date(b.getFullYear(), b.getMonth() + k, 1);
+    return { m:d.getMonth(), y:d.getFullYear(), name:monthsHe[d.getMonth()], short:monthsShort[d.getMonth()] };
+  }
+
+  // remaining months of payments INCLUDING current month; ongoing => Infinity
+  function remainingMonths(c){
+    if(c.ongoing) return Infinity;
+    var total = Math.max(1, parseInt(c.total,10) || 1);
+    var cur = Math.min(total, Math.max(1, parseInt(c.current,10) || 1));
+    return total - cur + 1; // includes this month
+  }
+  // does client pay in month offset k (k=0 is current month)
+  function paysInMonth(c, k){
+    var rem = remainingMonths(c);
+    return k >= 0 && k < rem;
+  }
+
+  // ---------- computation ----------
+  function series(){
+    var out = [];
+    for(var k=0;k<horizon;k++){
+      var total = 0, active = 0;
+      clients.forEach(function(c){
+        if(paysInMonth(c,k)){ total += (parseFloat(c.amount)||0); active++; }
+      });
+      out.push({ k:k, total:total, active:active, meta:monthMeta(k) });
+    }
+    return out;
+  }
+
+  // clients that finish paying (last month within horizon), grouped by month offset
+  function dropEvents(){
+    var byMonth = {};
+    clients.forEach(function(c){
+      if(c.ongoing) return;
+      var rem = remainingMonths(c);
+      var last = rem - 1; // offset of last paying month
+      if(last < 0 || last >= horizon) return;
+      // the drop is felt the month AFTER 'last'
+      var dropAt = last + 1;
+      if(dropAt >= horizon) { /* still show the finishing note within horizon */ }
+      (byMonth[last] = byMonth[last] || []).push(c);
+    });
+    return byMonth;
+  }
+
+  // ---------- rendering ----------
+  var $ = function(id){ return document.getElementById(id); };
+  var tip = $('tip');
+
+  function render(){
+    renderStats();
+    renderChart();
+    renderInsights();
+    renderTable();
+    save();
+  }
+
+  function renderStats(){
+    var s = series();
+    var thisMonth = s.length ? s[0].total : 0;
+    function at(k){ return (k < s.length) ? s[k].total : (clients.length ? computeAt(k) : 0); }
+    function computeAt(k){ var t=0; clients.forEach(function(c){ if(paysInMonth(c,k)) t+=(parseFloat(c.amount)||0); }); return t; }
+
+    var in3 = computeAt(3), in6 = computeAt(6), in12 = computeAt(12);
+
+    // total still to collect (sum over all future installments, capped nowhere for ended; ongoing excluded)
+    var toCollect = 0;
+    clients.forEach(function(c){
+      if(c.ongoing) return;
+      toCollect += (parseFloat(c.amount)||0) * remainingMonths(c);
+    });
+
+    // first significant drop within 24 months
+    var firstDrop = findFirstDrop();
+
+    var tiles = [
+      { cls:'accent', lbl:'הכנסה החודש', val:shekel(thisMonth), sub:activeCount(0)+' לקוחות פעילות' },
+      { cls:'', lbl:'בעוד 6 חודשים', val:shekel(in6), sub: deltaTxt(thisMonth, in6) },
+      { cls:'', lbl:'בעוד 12 חודשים', val:shekel(in12), sub: deltaTxt(thisMonth, in12) },
+      firstDrop
+        ? { cls:'warn', lbl:'הירידה המשמעותית הבאה', val: firstDrop.label, sub: '‑' + shekel(firstDrop.amount) + ' בחודש' }
+        : { cls:'', lbl:'סה״כ שנותר לגבות', val:shekel(toCollect), sub:'מכל התשלומים העתידיים' }
+    ];
+
+    $('stats').innerHTML = tiles.map(function(t){
+      return '<div class="stat '+t.cls+'"><span class="lbl">'+t.lbl+'</span>'+
+             '<div class="val">'+t.val+'</div><div class="sub">'+t.sub+'</div></div>';
+    }).join('');
+  }
+
+  function activeCount(k){ var n=0; clients.forEach(function(c){ if(paysInMonth(c,k)) n++; }); return n; }
+  function deltaTxt(fromV, toV){
+    var d = toV - fromV;
+    if(Math.abs(d) < 1) return 'ללא שינוי';
+    return (d<0 ? '▼ ' : '▲ ') + shekel(Math.abs(d)) + (d<0 ? ' פחות' : ' יותר');
+  }
+
+  function findFirstDrop(){
+    // scan up to 24 months for the first month where income drops vs previous
+    var prev = null;
+    for(var k=0;k<24;k++){
+      var t=0; clients.forEach(function(c){ if(paysInMonth(c,k)) t+=(parseFloat(c.amount)||0); });
+      if(prev!==null && t < prev - 0.5){
+        var mm = monthMeta(k);
+        return { k:k, label: mm.name + ' ' + String(mm.y).slice(2), amount: prev - t };
+      }
+      prev = t;
+    }
+    return null;
+  }
+
+  function renderChart(){
+    var chart = $('chart');
+    var s = series();
+    if(!clients.length){
+      chart.innerHTML = '<div class="empty" style="position:static"><div class="big">📉</div>'+
+        '<p>עדיין אין לקוחות. הוסיפי לקוחה למעלה, או טעני דוגמה כדי לראות איך זה עובד.</p></div>';
+      $('chartNote').textContent = '';
+      return;
+    }
+    var maxV = Math.max.apply(null, s.map(function(d){ return d.total; }).concat([1]));
+    // nice round top
+    var top = niceTop(maxV);
+    var drops = dropEvents();
+
+    // grid lines (4 divisions)
+    var gl = '';
+    for(var i=0;i<=4;i++){
+      var val = top * (i/4);
+      var pct = 100 - (i/4)*100;
+      gl += '<div class="gl" style="top:'+pct+'%"><span>'+shekel(val)+'</span></div>';
+    }
+
+    var bars = '';
+    s.forEach(function(d){
+      var hpct = top>0 ? (d.total/top)*100 : 0;
+      var isNow = d.k===0;
+      var yr = String(d.meta.y).slice(2);
+      var showYr = (d.meta.m===0) || d.k===0;
+      var dropHere = drops[d.k];
+      var flag = dropHere ? '<span class="drop-flag">↓ סיום</span>' : '';
+      bars += '<div class="col'+(isNow?' now':'')+'" data-k="'+d.k+'">'+
+                '<div class="barwrap">'+
+                  '<div class="bar" style="height:'+hpct.toFixed(1)+'%">'+flag+'</div>'+
+                '</div>'+
+                '<div class="xlab">'+d.meta.short+
+                   (showYr?'<span class="yr">'+yr+'</span>':'<span class="yr">&nbsp;</span>')+
+                '</div>'+
+              '</div>';
+    });
+
+    chart.innerHTML = '<div class="grid-lines">'+gl+'</div><div class="bars">'+bars+'</div>';
+
+    // hover
+    Array.prototype.forEach.call(chart.querySelectorAll('.col'), function(col){
+      col.addEventListener('mouseenter', function(e){ showTip(col, s[+col.dataset.k], drops[+col.dataset.k]); });
+      col.addEventListener('mousemove', moveTip);
+      col.addEventListener('mouseleave', hideTip);
+    });
+
+    // note
+    var last = s[s.length-1];
+    var trend = last.total < s[0].total ? 'יורד' : (last.total > s[0].total ? 'עולה' : 'יציב');
+    $('chartNote').innerHTML = 'התחזית לחודש: החל מ‑<strong>'+shekel(s[0].total)+'</strong> החודש, '+
+      'ועד <strong>'+shekel(last.total)+'</strong> בעוד '+(horizon)+' חודשים ('+trend+').';
+  }
+
+  function niceTop(v){
+    if(v<=0) return 1;
+    var mag = Math.pow(10, Math.floor(Math.log10(v)));
+    var n = v / mag;
+    var step = n<=1?1:n<=2?2:n<=5?5:10;
+    return step*mag * (v > step*mag*0.92 ? 1.15 : 1); // small headroom
+  }
+
+  function showTip(col, d, dropHere){
+    if(!d) return;
+    var html = '<div class="t-m">'+d.meta.name+' '+d.meta.y+'</div>'+
+               '<div class="t-v">'+shekel(d.total)+'</div>'+
+               '<div class="t-c">'+d.active+' לקוחות משלמות</div>';
+    if(dropHere && dropHere.length){
+      var names = dropHere.map(function(c){ return c.name; }).join(', ');
+      html += '<div class="t-d">מסיימות החודש: '+names+'</div>';
+    }
+    tip.innerHTML = html;
+    tip.style.opacity = '1';
+  }
+  function moveTip(e){
+    var pad = 14;
+    var x = e.clientX, y = e.clientY;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = x - w - pad; if(left < 6) left = x + pad;
+    var topp = y - h - pad; if(topp < 6) topp = y + pad;
+    tip.style.left = left+'px';
+    tip.style.top = topp+'px';
+  }
+  function hideTip(){ tip.style.opacity='0'; }
+
+  function renderInsights(){
+    var ul = $('insights');
+    var sec = $('insightsSection');
+    if(!clients.length){ sec.style.display='none'; return; }
+    sec.style.display='';
+
+    var drops = dropEvents();
+    var keys = Object.keys(drops).map(Number).sort(function(a,b){ return a-b; });
+    if(!keys.length){
+      ul.innerHTML = '<li><span class="em">✅</span><div>בטווח של '+horizon+' החודשים הקרובים אף לקוחה לא מסיימת את התשלומים — התזרים יציב. אפשר להאריך את הטווח ל‑18 או 24 חודשים כדי לראות רחוק יותר.</div></li>';
+      return;
+    }
+    ul.innerHTML = keys.map(function(k){
+      var arr = drops[k];
+      var mm = monthMeta(k);
+      var sum = arr.reduce(function(a,c){ return a + (parseFloat(c.amount)||0); }, 0);
+      var names = arr.map(function(c){ return c.name; }).join(', ');
+      var afterMeta = monthMeta(k+1);
+      return '<li><span class="em">📉</span><div>'+
+        'ב<strong>'+mm.name+' '+mm.y+'</strong> '+
+        (arr.length>1 ? arr.length+' לקוחות מסיימות' : names+' מסיימת')+' לשלם'+
+        (arr.length>1 ? ' ('+names+')' : '')+'. '+
+        'מ<strong>'+afterMeta.name+'</strong> ההכנסה יורדת ב‑<span class="amt">'+shekel(sum)+'</span> בחודש.'+
+        '</div></li>';
+    }).join('');
+  }
+
+  function renderTable(){
+    var area = $('tableArea');
+    if(!clients.length){
+      area.innerHTML = '<div class="empty"><div class="big">👋</div>'+
+        '<p>אין עדיין לקוחות ברשימה.</p>'+
+        '<button class="btn" id="emptyExample">טעינת דוגמה כדי לראות איך זה עובד</button></div>';
+      var b = $('emptyExample'); if(b) b.addEventListener('click', loadExample);
+      return;
+    }
+    var rows = clients.slice().sort(function(a,b){
+      // ongoing first, then by remaining ascending (soonest to finish on top)
+      if(a.ongoing && !b.ongoing) return -1;
+      if(!a.ongoing && b.ongoing) return 1;
+      return remainingMonths(a) - remainingMonths(b);
+    }).map(function(c){
+      var amt = parseFloat(c.amount)||0;
+      var status, lastLbl, leftLbl;
+      if(c.ongoing){
+        status = '<span class="pill ongoing">מתמשך</span>';
+        lastLbl = '—';
+        leftLbl = '<span style="color:var(--ink-soft)">ללא סיום</span>';
+      }else{
+        var total = Math.max(1, parseInt(c.total,10)||1);
+        var cur = Math.min(total, Math.max(1, parseInt(c.current,10)||1));
+        var rem = remainingMonths(c);
+        status = '<span class="pill">'+cur+' / '+total+'</span>';
+        var lm = monthMeta(rem-1);
+        lastLbl = lm.name + ' ' + String(lm.y).slice(2);
+        leftLbl = shekel(amt*rem);
+      }
+      return '<tr>'+
+        '<td>'+escapeHtml(c.name)+'</td>'+
+        '<td class="money">'+shekel(amt)+'</td>'+
+        '<td>'+status+'</td>'+
+        '<td>'+lastLbl+'</td>'+
+        '<td class="money">'+leftLbl+'</td>'+
+        '<td><div class="row-actions">'+
+          '<button class="iconbtn" data-edit="'+c.id+'">✎</button>'+
+          '<button class="iconbtn del" data-del="'+c.id+'">🗑</button>'+
+        '</div></td>'+
+      '</tr>';
+    }).join('');
+
+    area.innerHTML = '<div class="tbl-scroll"><table>'+
+      '<thead><tr><th>לקוחה</th><th>חודשי</th><th>תשלום</th><th>חודש אחרון</th><th>נותר לגבות</th><th></th></tr></thead>'+
+      '<tbody>'+rows+'</tbody></table></div>';
+
+    Array.prototype.forEach.call(area.querySelectorAll('[data-del]'), function(b){
+      b.addEventListener('click', function(){ delClient(b.dataset.del); });
+    });
+    Array.prototype.forEach.call(area.querySelectorAll('[data-edit]'), function(b){
+      b.addEventListener('click', function(){ editClient(b.dataset.edit); });
+    });
+  }
+
+  function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(m){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]; }); }
+
+  // ---------- actions ----------
+  var editingId = null;
+
+  document.getElementById('addForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = $('f-name').value.trim();
+    var amount = parseFloat($('f-amount').value);
+    var ongoing = $('f-ongoing').checked;
+    var current = parseInt($('f-current').value,10);
+    var total = parseInt($('f-total').value,10);
+
+    if(!name || !(amount>0)){ return; }
+    if(!ongoing){
+      if(!(total>=1)) total = 1;
+      if(!(current>=1)) current = 1;
+      if(current>total) current = total;
+    }
+
+    if(editingId){
+      var c = clients.find(function(x){ return x.id===editingId; });
+      if(c){ c.name=name; c.amount=amount; c.ongoing=ongoing; c.current=current; c.total=total; }
+      editingId = null;
+      $('submitBtn').textContent = 'הוספה';
+    }else{
+      clients.push({ id:uid(), name:name, amount:amount, ongoing:ongoing, current:current, total:total });
+    }
+    this.reset();
+    $('f-ongoing').checked = false;
+    render();
+    $('f-name').focus();
+  });
+
+  function delClient(id){
+    clients = clients.filter(function(c){ return c.id!==id; });
+    if(editingId===id){ editingId=null; $('addForm').reset(); $('submitBtn').textContent='הוספה'; }
+    render();
+  }
+
+  function editClient(id){
+    var c = clients.find(function(x){ return x.id===id; });
+    if(!c) return;
+    $('f-name').value = c.name;
+    $('f-amount').value = c.amount;
+    $('f-ongoing').checked = !!c.ongoing;
+    $('f-current').value = c.ongoing ? '' : (c.current||1);
+    $('f-total').value = c.ongoing ? '' : (c.total||1);
+    editingId = id;
+    $('submitBtn').textContent = 'עדכון';
+    window.scrollTo({ top: document.getElementById('addForm').getBoundingClientRect().top + window.scrollY - 90, behavior:'smooth' });
+    $('f-name').focus();
+  }
+
+  $('clearBtn').addEventListener('click', function(){
+    if(!clients.length) return;
+    if(confirm('לנקות את כל רשימת הלקוחות? הפעולה לא הפיכה.')){
+      clients = []; editingId=null; $('addForm').reset(); $('submitBtn').textContent='הוספה'; render();
+    }
+  });
+
+  $('exampleBtn').addEventListener('click', loadExample);
+
+  function loadExample(){
+    if(clients.length && !confirm('לטעון נתוני דוגמה? זה יחליף את הרשימה הנוכחית.')) return;
+    clients = [
+      { id:uid(), name:'מיכל כהן', amount:600, current:1, total:6, ongoing:false },
+      { id:uid(), name:'דנה לוי', amount:500, current:4, total:10, ongoing:false },
+      { id:uid(), name:'רותם ברק', amount:450, current:8, total:10, ongoing:false },
+      { id:uid(), name:'שירה אזולאי', amount:750, current:2, total:12, ongoing:false },
+      { id:uid(), name:'נועה פרץ', amount:400, current:3, total:4, ongoing:false },
+      { id:uid(), name:'יעל מזרחי', amount:350, current:1, total:1, ongoing:false },
+      { id:uid(), name:'מנוי — ליווי חודשי', amount:355, current:1, total:1, ongoing:true }
+    ];
+    editingId=null; $('addForm').reset(); $('submitBtn').textContent='הוספה';
+    render();
+  }
+
+  // horizon toggle
+  Array.prototype.forEach.call(document.querySelectorAll('#horizon button'), function(b){
+    b.addEventListener('click', function(){
+      horizon = parseInt(b.dataset.h,10);
+      Array.prototype.forEach.call(document.querySelectorAll('#horizon button'), function(x){ x.classList.toggle('on', x===b); });
+      render();
+    });
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
